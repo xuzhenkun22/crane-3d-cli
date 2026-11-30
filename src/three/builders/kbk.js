@@ -1,5 +1,4 @@
-// Schematic KBK workshop installation based on img/444.png. The background
-// stations share the runway but are parked during the foreground crane demo.
+// 参考 img/444.png 搭建 KBK 工位。背景小车共用轨道，但演示时保持停放。
 export function buildKbk(api, profile, d, { railway, frame, makeLift }) {
   const { group, box, cylinder, bar, tube, v, label, lightPlaque, paint, shade, edge, steel, bolt, dark, rubber, wire, safety } = api
   const { span, height } = d
@@ -17,7 +16,7 @@ export function buildKbk(api, profile, d, { railway, frame, makeLift }) {
   const runwayCenter = mono ? 0 : (travel - 2 * pitch) / 2
   const trackTop = 0.54 * u, hangHeight = 0.44 * u
   const steelwork = group('kbk-support-steelwork', railway, 0, 0, runwayCenter)
-  // Steelwork local Z follows the long axis of the fixed runway(s).
+  // 钢架局部 Z 轴沿固定大车轨道的长轴。
   if (mono) steelwork.rotation.y = Math.PI / 2
   const length = runwayLength + 1.20 * u
   const portalCount = Math.max(2, Math.ceil(length / (mono ? 4.8 : 3.8)) + 1)

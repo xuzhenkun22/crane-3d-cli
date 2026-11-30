@@ -40,15 +40,15 @@ npm run preview # 预览构建产物
 
 | 路径 | 职责 |
 | --- | --- |
-| `src/App.vue` | 工作台、三级目录、配置与导出 |
-| `src/components/CraneViewer.vue` | Three.js 场景、相机与结构标注 |
-| `src/components/ProductGlyph.vue` | 卡片 SVG 示意图 |
-| `src/domain/products.js` | 目录、选配、参数规则与动作列表 |
-| `src/domain/catalogAliases.json` | Excel 整理后的型号别名 |
-| `src/domain/logo.js` | Logo 校验、解码与缩放 |
-| `src/domain/selectionImage.js` | 模型快照与配置的 PNG 排版 |
-| `src/three/crane.js` | 模型装配、镜头取景范围、贴图与动画进度 |
-| `src/three/mechanisms.js`、`src/three/lifting.js` | 结构、机构、小车、绳索和吊具 |
-| `src/three/kbk.js` | KBK 自立钢架、封闭轨道、悬挂与内走轮 |
-| `src/style.css` | 工业深色主题与响应式布局 |
-| `test/products.test.js`、`test/mechanisms.test.js` | 目录、参数和机构测试 |
+| `src/App.vue` | 工作台布局，协调目录、配置、预览和导出 |
+| `src/catalog/` | 产品目录、型号别名、分类搜索与卡片示意图 |
+| `src/configuration/` | 参数校验、每型号独立配置、选配、涂装与 Logo |
+| `src/preview/` | 三维场景生命周期、相机、结构标注、全屏与录帧 |
+| `src/export/` | JSON、PNG 排版、GIF 编码与文件下载 |
+| `src/three/models/` | 每个目录型号一个 3D 定义文件，按产品类别归档 |
+| `src/three/builders/`、`src/three/parts/` | 共用构型装配和零件，例如桥架、轨道、小车、吊具 |
+| `src/three/crane.js`、`src/three/motion.js`、`src/three/framing.js` | 模型装配入口、动作时序与相机取景范围 |
+| `src/style.css`、`src/styles/` | 样式入口与基础主题，各功能样式放在对应目录 |
+| `test/catalog/`、`test/three/`、`test/export/` | 目录、配置、型号注册、机构与导出测试 |
+
+新增型号时，在 `src/catalog/products.js` 登记目录条目，在 `src/three/models/` 对应分类下新增型号文件，并在 `src/three/models/index.js` 注册。目录 ID 必须唯一，即使显示代码相同（例如 `bridge-yh` 和 `hoist-yh`）。型号文件只定义采用的构型、选配与型号差异；共用的结构和零件放在 `src/three/builders/` 和 `src/three/parts/`。

@@ -1,8 +1,9 @@
-import { fieldsFor, resolvedModel, selectionRecord } from './products.js'
+import { fieldsFor, resolvedModel } from '../configuration/rules.js'
+import { selectionRecord } from './selectionRecord.js'
 
 const PNG_SCALE = 2
 const modelLayout = { width: 1216, height: 800 }
-// Export the model at the same pixel density as the report, not as an upscale.
+// 直接按报告所需的像素密度渲染模型，避免将预览画布放大后变模糊。
 export const MODEL_IMAGE_SIZE = Object.freeze({ width: modelLayout.width * PNG_SCALE, height: modelLayout.height * PNG_SCALE })
 
 export function selectionImageData(product, config) {

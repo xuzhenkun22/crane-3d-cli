@@ -3,3 +3,7 @@ dist/
 .idea/
 *.local
 .DS_Store
+test/animationGif.test.js
+test/mechanisms.test.js
+test/products.test.js
+.vscode/settings.json

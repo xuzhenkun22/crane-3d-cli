@@ -1,0 +1,48 @@
+.config { min-width: 0; }
+.config-header { display: flex; align-items: center; gap: 9px; padding: 0 14px; }
+.config-icon { display: grid; place-items: center; color: var(--accent); }
+.reset-button { margin-left: auto; color: var(--muted); }
+.config-body { padding: 14px 15px 15px; }
+.config-section h3 { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 11px; }
+.config-section h3 b { color: var(--accent); font: 600 10px/1 var(--mono); letter-spacing: .05em; background: #a964291e; padding: 4px 5px; border-radius: 4px; }
+.field { display: grid; min-width: 0; gap: 6px; color: #c9cfd7; font-size: 12px; }
+.parameter-list { display: grid; gap: 9px; }
+.parameter-inputs, .option-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(92px, .56fr); gap: 7px; }
+.mechanism-note { margin-top: 10px; padding: 6px 8px; border-left: 2px solid #a87646; background: #48332359; color: #ebc6a0; font-size: 11px; line-height: 1.45; }
+.option-grid { margin-top: 11px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.field-range { float: right; font-family: var(--mono); }
+.preset-select select, .option-grid select, .catalog-filters select { font: 12px var(--display); }
+.select-wrap select:disabled { opacity: .55; cursor: not-allowed; }
+input[aria-invalid="true"] { border-color: #c86f60; }
+.field small { color: var(--soft); font-size: 10px; }
+.select-wrap, .number-wrap, .text-wrap { display: flex; position: relative; align-items: center; min-width: 0; }
+.select-wrap svg, .number-wrap em, .text-wrap svg { position: absolute; right: 10px; pointer-events: none; color: var(--soft); }
+.number-wrap em { font: 11px var(--mono); }
+.select-wrap select, .number-wrap input, .text-wrap input { width: 100%; min-width: 0; height: 33px; padding: 0 27px 0 10px; background: var(--surface-2); border: 1px solid #343d47; border-radius: 5px; appearance: none; color: #eef0f2; }
+.select-wrap select { cursor: pointer; }
+.number-wrap input, .select-wrap select { font: 600 13px var(--mono); }
+.hex-field { margin-bottom: 10px; }
+.hex-field input[type="color"] { position: absolute; left: 8px; width: 19px; height: 21px; cursor: pointer; padding: 0; border: 0; background: transparent; }
+#paint-hex { font-family: var(--mono); }
+.text-wrap svg { left: 9px; right: auto; }
+.text-wrap input { padding-left: 31px; padding-right: 9px; }
+.text-wrap input::placeholder { color: var(--soft); }
+.brand-section { margin-top: 14px; border-top: 1px solid var(--stroke); padding-top: 13px; }
+.paint-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; color: #c9cfd7; font-size: 12px; min-height: 27px; margin-bottom: 10px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; justify-content: end; }
+.swatch { display: grid; place-items: center; width: 21px; height: 21px; background: var(--swatch-color); border: 1px solid #ffffff33; border-radius: 50%; color: #101419; padding: 0; }
+.swatch[aria-pressed="true"], .swatch:hover { outline: 1px solid var(--swatch-color); outline-offset: 2px; }
+.swatch:focus-visible { outline: 2px solid #fff; }
+.counter { float: right; color: var(--soft); font: 10px var(--mono); }
+.upload-field { margin-top: 10px; }
+.optional { margin-left: 4px; }
+.upload { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 35px; padding: 4px 8px; border: 1px dashed #48535e; border-radius: 5px; background: #101419; }
+.upload-button { color: #dce0e5; text-align: left; }
+.upload-button svg { color: var(--accent-soft); flex: none; }
+.upload-button:hover { border-color: var(--accent); }
+.upload-button small { margin-left: auto; white-space: nowrap; }
+.upload.filled img { width: 25px; height: 24px; object-fit: contain; }
+.logo-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; background: transparent; border: none; color: #dce0e5; padding: 0; }
+.logo-name:hover { color: var(--accent); }
+.field .error { color: #ffa193; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
