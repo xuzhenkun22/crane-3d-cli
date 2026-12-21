@@ -1,16 +1,21 @@
 {
   "name": "crane-3d-configurator",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
+  "author": "南极之光",
+  "description": "起重机 3D 选型与机构演示",
+  "main": "desktop/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "desktop": "npm run build && electron .",
+    "desktop:package": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File desktop/installer/package-windows.ps1"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.12.0"
   },
   "dependencies": {
     "@lucide/vue": "^1.80.0",
@@ -20,6 +25,31 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
     "vite": "^7.0.0"
+  },
+  "build": {
+    "appId": "com.crane3d.configurator",
+    "productName": "起重机 3D 选型",
+    "publish": null,
+    "win": {
+      "signExecutable": false
+    },
+    "afterPack": "desktop/installer/check-metadata.cjs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/*.cjs",
+      "!**/node_modules/**"
+    ],
+    "nsis": {
+      "artifactName": "Crane-3D-Setup-${version}-${arch}.${ext}",
+      "include": "desktop/installer/installer.nsh",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }

@@ -4,7 +4,7 @@
 
 ## 运行
 
-需要 Node.js 20.19+（20.x）或 22.12+，以及支持 WebGL 2 的现代浏览器。
+此分支的开发和打包需要 Node.js 22.12+。网页预览需要支持 WebGL 2 的现代浏览器。
 
 ```bash
 npm ci
@@ -15,6 +15,24 @@ npm run preview # 预览构建产物
 ```
 
 开发地址默认是 `http://localhost:5173`。
+
+## Windows 客户端
+
+在 Windows 上执行 `npm ci` 后，运行 `npm run desktop` 可构建前端并启动 Electron，不需要启动 Vite 服务。
+
+### 制作 Windows 安装包
+
+在**目标电脑**的 PowerShell 中查看物理网卡地址：
+
+```powershell
+Get-NetAdapter -Physical | Format-Table Name, Status, MacAddress
+```
+
+选一个稳定的物理网卡地址，优先使用内置有线网卡；用 Wi-Fi 时请避免使用随机硬件地址。然后在打包电脑运行 `npm run desktop:package`，按提示输入选中的 MAC。支持 `02-12-34-56-78-9A`、`02:12:34:56:78:9A` 和 `02123456789A` 三种格式。也可运行 `npm run desktop:package -- -TargetMac 02-12-34-56-78-9A` 直接指定。每次输出到独立的 `release/unsigned/<打包编号>/Crane-3D-Setup-<版本>-x64.exe`，不会覆盖其他电脑的安装包。只分发此次生成的 `.exe`，不要分发旧版或 `local-test/` 下的测试包。
+
+安装器不再要求输入口令。它会在安装前离线检查 Windows 报告的物理网卡 MAC，只要有一块匹配就允许安装；无匹配或无法读取时停止，`/S` 静默安装也同样检查。换网卡或 MAC 变化时需重新打包。**目标 MAC 保存在安装包中，且 MAC 可修改；这只是对安装器的限制，不是防破解或应用启动授权。** 安装包未签名，Windows 可能显示「未知发布者」或 SmartScreen 提示。打包会检查应用归档和 EXE，避免带入仓库地址和原姓名，并保留第三方许可证。首次打包通常要联网下载依赖，安装和运行客户端不需要网络或 Node.js。
+
+桌面版的 JSON、PNG 和 GIF 都通过系统「另存为」保存；取消不写文件。网页版本仍使用浏览器下载。客户端同样需要 WebGL 2 图形支持，关闭后不会自动保留配置。
 
 ## 使用
 
