@@ -16,6 +16,22 @@ npm run preview # 预览构建产物
 
 开发地址默认是 `http://localhost:5173`。
 
+## Android 客户端
+
+Android 版使用 Capacitor 将页面和模型打包进 APK，无需联网或启动开发服务器。最低 Android 7.0（API 24），并需要支持 WebGL 2 的 Android System WebView。JSON、PNG 和 GIF 通过 Android 系统「另存为」保存；取消不会写文件。不含 Windows 的 MAC 安装限制。
+
+打包需要 Node.js 22.12+、JDK 21、Android SDK Platform 36 和 Build Tools 35.0.0。配置好 `JAVA_HOME` 和 `ANDROID_HOME` 后，在 Windows 的 PowerShell 中执行：
+
+```powershell
+npm ci
+npm run test:android
+npm run android:sync
+Set-Location android
+.\gradlew.bat assembleDebug
+```
+
+调试 APK 输出到 `android/app/build/outputs/apk/debug/app-debug.apk`。用 Android Studio 时，在同步后也可以打开 `android/` 目录构建。调试 APK 由 Android 调试密钥自动签名，仅用于侧载测试；上架或长期分发需要单独配置正式签名。首次构建需要下载 SDK 和 Gradle 依赖。
+
 ## 使用
 
 - 「产品系列」与「选型配置」浮在三维预览两侧，各自右上角的箭头可收起面板；收起后，场景边缘仍保留重新展开的图标。窄屏一次打开一个面板，手机上从底部展开。长目录在列表中独立滚动。

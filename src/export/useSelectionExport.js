@@ -10,11 +10,15 @@ export function useSelectionExport({ productId, product, config, action, actions
   // 录制跨越多个异步帧，任何型号、配置或动作变更都必须取消旧导出。
   const gifSource = computed(() => ({ id: productId.value, action: action.value, ...config.value, options: { ...config.value.options } }))
 
-  function exportSelection() {
+  async function exportSelection() {
     if (!validateSelection()) return
     const data = JSON.stringify(selectionRecord(product.value, config.value), null, 2)
-    download(new Blob([data], { type: 'application/json;charset=utf-8' }), `${product.value.code}系列-选型配置.json`)
-    notify('选型配置已导出')
+    try {
+      const saved = await download(new Blob([data], { type: 'application/json;charset=utf-8' }), `${product.value.code}系列-选型配置.json`)
+      if (saved) notify('选型配置已导出')
+    } catch (failure) {
+      notify(failure.message || '未能导出配置，请重试')
+    }
   }
   async function exportImage() {
     if (exportingImage.value || gifProgress.value !== null || busy.value || !validateSelection()) return
@@ -28,8 +32,7 @@ export function useSelectionExport({ productId, product, config, action, actions
         throw new Error('选型配置已更改，请重新导出')
       }
       const blob = await createSelectionPng(image, data)
-      download(blob, `${data.code}-选型配置.png`)
-      notify('选型图片已导出')
+      if (await download(blob, `${data.code}-选型配置.png`)) notify('选型图片已导出')
     } catch (failure) {
       notify(failure.message || '未能导出图片，请重试')
     } finally {
@@ -56,8 +59,7 @@ export function useSelectionExport({ productId, product, config, action, actions
         return capture(time)
       }, (done, total) => { gifProgress.value = Math.floor(done / total * 100) })
       ensureUnchanged()
-      download(gif, `${code}-${label}.gif`)
-      notify('GIF 动图已导出')
+      if (await download(gif, `${code}-${label}.gif`)) notify('GIF 动图已导出')
     } catch (failure) {
       notify(failure.message || '未能导出 GIF，请重试')
     } finally {

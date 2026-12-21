@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">起重机 3D 选型</string>
+    <string name="title_activity_main">起重机 3D 选型</string>
+    <string name="package_name">com.crane3d.configurator</string>
+    <string name="custom_url_scheme">com.crane3d.configurator</string>
+</resources>

@@ -1,0 +1,16 @@
+{
+  "appId": "com.crane3d.configurator",
+  "appName": "起重机 3D 选型",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "allowSandboxedMediaCapture": false,
+    "backgroundColor": "#0d1014"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "DARK"
+    }
+  }
+}
